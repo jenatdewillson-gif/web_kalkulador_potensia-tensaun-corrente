@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>KALKULADOR POTENSIA, TENSAUN NO KORENTE ELETRIKA</title>
+</head>
+<body>
+
+    <!-- PARTE ENTRADA/LOGIN -->
+    <div id="login-section">
+        <h2>Pajina Entrada</h2>
+        <p>Hatama Kodigu ho lolos (123):</p>
+        <input type="password" id="HatamaKodigu">
+        <button onclick="prosesuTama()">Tama</button>
+    </div>
+
+    <!-- PARTE VARANDA -->
+    <div id="home-section" style="display:none;">
+        <h2>Menu Dahuluk</h2>
+        <p>Bemvindu mai aplikasaun Kalkuladora Potensia, Tensaun no Korente.</p>
+        <button onclick="baPajina('app-section')">Loke Kalkulador</button>
+        <button onclick="lokePdf()">Loke File PDF</button>
+        <br><br>
+        <button onclick="baPajina('login-section')">Sai (Logout)</button>
+    </div>
+
+    <p>PREPARA HUSI:</p>
+        <ol>
+            <li>Jenat Dewillson Inacio Monteiro</li>
+            <li>Grimualdo Abel Martins</li>
+            <li>Olivio Menezes</li>
+            <li>Agustino Bayu</li>
+        </ol>
+
+    <!-- PARTE APLIKASAUN NIAN-->
+    <div id="app-section" style="display:none;">
+        <h2>Kalkulador P-V-I</h2>
+        
+        Hili ida neebe maka atu kalkula:<br>
+        <select id="hiliba" onchange="trokaLabel()">
+            <option value="Potensia">Kalkula Potensia (Watt)</option>
+            <option value="Tensaun">Kalkula Tensaun (Volt)</option>
+            <option value="Korente">Kalkula Korente (Ampere)</option>
+        </select>
+        
+        <br><br>
+        
+        <label id="label1">Tensaun (V):</label><br>
+        <input type="number" id="numeru1"><br>
+        
+        <label id="label2">Korente (I):</label><br>
+        <input type="number" id="numeru2"><br><br>
+        
+        <button onclick="kalkulaRezultadu()">Kalkula Agora</button>
+        
+        <p><strong>Rezultadu:</strong> <span id="Rezultadu-teks">0</span></p>
+        
+        <hr>
+        <button onclick="baPajina('home-section')">Fila ba Varanda</button>
+    </div>
+
+    <script>
+        // Funsaun hodi muda ba pajina seluk (section)
+        function baPajina(id) {
+            // Subar kodigu div
+            document.getElementById('login-section').style.display = 'none';
+            document.getElementById('home-section').style.display = 'none';
+            document.getElementById('app-section').style.display = 'none';
+            
+            // Tampilan div neebe ita hili
+            document.getElementById(id).style.display = 'block';
+        }
+
+        // Funsaun Entrada
+        function prosesuTama() {
+            var kodigu = document.getElementById('HatamaKodigu').value;
+            if (kodigu === "123") {
+                baPajina('home-section');
+            } else {
+                alert("Kodigu sala! Hakerek kodigu ida nee 123");
+            }
+        }
+
+        // Funsaun oinsa atu loke ka asesu PDF
+        function lokePdf() {
+            // Troka ‘namafile’.pdf ho file neebe iha ita nia folder
+            window.open('formula.pdf', '_blank');
+        }
+
+        // Funsaun Troka Label Input ka entrada
+        function trokaLabel() {
+            var hili = document.getElementById('hiliba').value;
+            var l1 = document.getElementById('label1');
+            var l2 = document.getElementById('label2');
+
+            if (hili === "Potensia") {
+                l1.innerText = "Tensaun (V):"; l2.innerText = "Korente (I):";
+            } else if (hili === "Tensaun") {
+                l1.innerText = "Potensia (P):"; l2.innerText = "Korente (I):";
+            } else {
+                l1.innerText = "Potensia (P):"; l2.innerText = "Tensaun (V):";
+            }
+        }
+
+        // Funsaun Kalkulasaun
+        function kalkulaRezultadu() {
+            var hili = document.getElementById('hiliba').value;
+            var a = parseFloat(document.getElementById('numeru1').value);
+            var b = parseFloat(document.getElementById('numeru2').value);
+            var Rezultadu = 0;
+
+            if (hili === "Potensia") {
+                Rezultadu = a * b; // P = V * I
+            } else {
+                Rezultadu = a / b; // V = P / I atau I = P / V
+            }
+
+            document.getElementById('Rezultadu-teks').innerText = Rezultadu;
+        }
+    </script>
+
+</body>
+</html>
